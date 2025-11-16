@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KidsCodingHub - دورة ScratchJr البرمجية للأطفال</title>
+    <meta name="description" content="دورة ScratchJr البرمجية للأطفال - 3 مستويات تعليمية شاملة لتطوير مهارات البرمجة والإبداع لدى الأطفال">
+    <meta name="keywords" content="برمجة الأطفال, ScratchJr, تعليم البرمجة, KidsCodingHub, دورات برمجة للأطفال">
+    <link rel="icon" href="https://z-cdn-media.chatglm.cn/files/8643af15-fec7-4e51-bf84-5f8edae1afdc_apple-touch-icon.png?auth_key=1863239991-141d494fe5a845bbaf727b8ebf3f93bf-0-ef7678cde5bf2ce41e121bb5409c0d71">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #FF9D2F;
+            --secondary-color: #4285F4;
+            --accent-color: #FFD54F;
+            --text-color: #333;
+            --light-bg: #F8F9FA;
+            --dark-bg: #2D3748;
+            --card-bg: #ffffff;
+            --nav-bg: #ffffff;
+        }
+        
+        [data-theme="dark"] {
+            --primary-color: #FF9D2F;
+            --secondary-color: #4285F4;
+            --accent-color: #FFD54F;
+            --text-color: #F8F9FA;
+            --light-bg: #1A202C;
+            --dark-bg: #0F1419;
+            --card-bg: #2D3748;
+            --nav-bg: #1A202C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light-bg);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        .navbar {
+            background-color: var(--nav-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            transition: background-color 0.3s;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .navbar-brand img {
+            height: 50px;
+            margin-left: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .nav-link {
+            color: var(--text-color);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .theme-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background-color: #ccc;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .theme-switch.active {
+            background-color: var(--primary-color);
+        }
+        
+        .theme-switch-ball {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background-color: white;
+            border-radius: 50%;
+            top: 2px;
+            right: 2px;
+            transition: transform 0.3s;
+        }
+        
+        .theme-switch.active .theme-switch-ball {
+            transform: translateX(-30px);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #4285F4, #FF9D2F);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: slideInRight 1s ease-out 0.2s both;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            margin: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline-custom {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        .hero-image {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .robot-float {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-image: url('https://z-cdn-media.chatglm.cn/files/8643af15-fec7-4e51-bf84-5f8edae1afdc_apple-touch-icon.png?auth_key=1863239991-141d494fe5a845bbaf727b8ebf3f93bf-0-ef7678cde5bf2ce41e121bb5409c0d71');
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: robotFloat 8s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        .robot-1 {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .robot-2 {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        @keyframes robotFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+            }
+            25% { 
+                transform: translateY(-20px) rotate(5deg); 
+            }
+            50% { 
+                transform: translateY(0px) rotate(0deg); 
+            }
+            75% { 
+                transform: translateY(-10px) rotate(-5deg); 
+            }
+        }
+        
+        .shape {
+            position: absolute;
+            z-index: 1;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+        
+        .shape-1 {
+            top: 50px;
+            left: 50px;
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .shape-2 {
+            bottom: 50px;
+            right: 50px;
+            width: 150px;
+            height: 150px;
+            background-color: white;
+            animation: pulse 3s ease-in-out infinite 1s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+        
+        .course-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .course-header {
+            padding: 30px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        
+        .course-card:hover .course-header::before {
+            animation: shine 0.5s ease-in-out;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .level-1 {
+            background: linear-gradient(135deg, #4285F4, #1A73E8);
+        }
+        
+        .level-2 {
+            background: linear-gradient(135deg, #FF9D2F, #F57C00);
+        }
+        
+        .level-3 {
+            background: linear-gradient(135deg, #34A853, #0F9D58);
+        }
+        
+        .course-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .course-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .course-body {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .course-description {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .course-sessions {
+            margin-bottom: 20px;
+        }
+        
+        .session-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .session-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .session-number {
+            width: 30px;
+            height: 30px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-left: 15px;
+            color: var(--primary-color);
+            transition: all 0.3s;
+        }
+        
+        .session-item:hover .session-number {
+            background-color: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .badge-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .badge-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .methodology-section {
+            background-color: var(--light-bg);
+        }
+        
+        .method-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            height: 100%;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .method-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .method-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .method-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .method-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .method-card:hover .method-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+        
+        .method-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .assessment-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .assessment-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, transparent 50%, var(--primary-color) 50%);
+            opacity: 0.1;
+            transition: all 0.3s;
+        }
+        
+        .assessment-card:hover::after {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .assessment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .assessment-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .booking-section {
+            background: linear-gradient(135deg, #4285F4, #FF9D2F);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .booking-form {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            color: var(--text-color);
+        }
+        
+        .form-control, .form-select {
+            background-color: var(--light-bg);
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(255, 157, 47, 0.25);
+            background-color: white;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s;
+            animation: whatsappPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes whatsappPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.2);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .contact-section {
+            background: linear-gradient(135deg, #4285F4, #FF9D2F);
+            color: white;
+            text-align: center;
+        }
+        
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background-color: white;
+            color: var(--primary-color);
+            transform: translateY(-5px) rotate(360deg);
+        }
+        
+        .footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 50px 0 30px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo img {
+            height: 40px;
+            margin-left: 10px;
+        }
+        
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            display: block;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            position: relative;
+            padding-right: 15px;
+        }
+        
+        .footer-link::before {
+            content: '→';
+            position: absolute;
+            right: 0;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary-color);
+            padding-right: 25px;
+        }
+        
+        .footer-link:hover::before {
+            opacity: 1;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .success-message {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            animation: slideInUp 0.5s ease-out;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://z-cdn-media.chatglm.cn/files/8643af15-fec7-4e51-bf84-5f8edae1afdc_apple-touch-icon.png?auth_key=1863239991-141d494fe5a845bbaf727b8ebf3f93bf-0-ef7678cde5bf2ce41e121bb5409c0d71" alt="KidsCodingHub Logo">
+                KidsCodingHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#courses">الدورات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#methodology">منهجيتنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#assessment">التقييم</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#booking">حجز مكان</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">تواصل معنا</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <div class="theme-switch" id="themeSwitch">
+                            <div class="theme-switch-ball"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="robot-float robot-1"></div>
+        <div class="robot-float robot-2"></div>
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-title">دورة ScratchJr البرمجية للأطفال</h1>
+                    <p class="hero-subtitle">اكتشف عالم البرمجة والإبداع مع دورتنا المصممة خصيصًا للأطفال</p>
+                    <div class="hero-buttons">
+                        <a href="#courses" class="btn btn-primary-custom">استكشف الدورات</a>
+                        <a href="#booking" class="btn btn-outline-custom">احجز الآن</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/2ecf9b1d-673f-4735-ab74-163609116cdd_%D9%86%D9%8F%D9%84%D9%87%D9%85%20%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84%20%D9%84%D9%86%D8%A8%D8%B1%D9%85%D8%AC%20%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%D9%87%D9%85.png?auth_key=1863239991-fc071d653e064cb1ab0ee1bdf6a1fd67-0-44015e905bf96d6ed0d27b843369fd10" alt="KidsCodingHub Course">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">مستويات الدورة التدريبية</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">دورة ScratchJr مصممة على 3 مستويات تدريبية، كل مستوى يتكون من 8 جلسات تدريبية، مدة كل جلسة ساعة واحدة</p>
+            
+            <div class="row">
+                <!-- Level 1 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="course-card">
+                        <div class="course-header level-1">
+                            <h3 class="course-title">المستوى الأول</h3>
+                            <p class="course-subtitle">المكتشف (Discoverer)</p>
+                        </div>
+                        <div class="course-body">
+                            <div class="course-description">
+                                <p>مقدمة في أساسيات البرمجة باستخدام ScratchJr، تعلم الحركة والأحداث الأساسية، وبناء أول مشروع تفاعلي.</p>
+                            </div>
+                            <div class="course-sessions">
+                                <h5>الجلسات (8 جلسات):</h5>
+                                <div class="session-item">
+                                    <span class="session-number">1</span>
+                                    <span>مقدمة في البرمجة</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">2</span>
+                                    <span>الحركة الأساسية</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">3</span>
+                                    <span>الأحداث والتفاعل</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">4</span>
+                                    <span>إضافة الأصوات</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">5</span>
+                                    <span>تغيير المظهر</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">6</span>
+                                    <span>إنشاء قصة بسيطة</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">7</span>
+                                    <span>مشروع المستوى الأول</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">8</span>
+                                    <span>عرض المشاريع</span>
+                                </div>
+                            </div>
+                            <div class="badge-container">
+                                <img src="https://z-cdn-media.chatglm.cn/files/577b390f-9e51-4fad-be3c-5f54038d695d_Discoverer%20Badge.png?auth_key=1863242371-d4865fa81be14faa962311f147af17e6-0-7a5a064d8092156262b644ae0e3e187a" alt="Discoverer Badge" class="badge-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Level 2 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="course-card">
+                        <div class="course-header level-2">
+                            <h3 class="course-title">المستوى الثاني</h3>
+                            <p class="course-subtitle">المستكشف (Explorer)</p>
+                        </div>
+                        <div class="course-body">
+                            <div class="course-description">
+                                <p>إتقان التكرار والرسائل لخلق تفاعل أكثر تعقيدًا بين شخصيات المشروع، وبناء لعبة تفاعلية بسيطة.</p>
+                            </div>
+                            <div class="course-sessions">
+                                <h5>الجلسات (8 جلسات):</h5>
+                                <div class="session-item">
+                                    <span class="session-number">9</span>
+                                    <span>كرر، كرر، كرر! (الحلقات البسيطة)</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">10</span>
+                                    <span>التكرار إلى الأبد</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">11</span>
+                                    <span>السرعة والتحكم</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">12</span>
+                                    <span>الحوار بين الشخصيات</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">13</span>
+                                    <span>إرسال الرسائل (التواصل البرمجي)</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">14</span>
+                                    <span>استقبال الرسائل والتفاعل</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">15</span>
+                                    <span>مشروع المستوى الثاني: لعبة تفاعلية</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">16</span>
+                                    <span>عرض المشاريع والاحتفال</span>
+                                </div>
+                            </div>
+                            <div class="badge-container">
+                                <img src="https://z-cdn-media.chatglm.cn/files/2a81eabb-4f23-4709-9a69-26c3de380245_Explorer%20Badge%20Redesign.png?auth_key=1863242371-fa7487350b0c441bacb0bc043265cf41-0-68b101fa4a289acd5fdf96ccedbc7331" alt="Explorer Badge" class="badge-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Level 3 -->
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="course-card">
+                        <div class="course-header level-3">
+                            <h3 class="course-title">المستوى الثالث</h3>
+                            <p class="course-subtitle">المبدع (Creator)</p>
+                        </div>
+                        <div class="course-body">
+                            <div class="course-description">
+                                <p>دمج جميع المفاهيم السابقة لإنشاء مشاريع معقدة ومتعددة الصفحات تعبر عن الإبداع الفردي.</p>
+                            </div>
+                            <div class="course-sessions">
+                                <h5>الجلسات (8 جلسات):</h5>
+                                <div class="session-item">
+                                    <span class="session-number">17</span>
+                                    <span>التخطيط لمشروع كبير</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">18</span>
+                                    <span>إنشاء صفحة البداية والقائمة</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">19</span>
+                                    <span>بناء المحتوى: الجزء الأول</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">20</span>
+                                    <span>بناء المحتوى: الجزء الثاني</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">21</span>
+                                    <span>التصحيح المتقدم (Debugging)</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">22</span>
+                                    <span>اللمسات النهائية والإبداع</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">23</span>
+                                    <span>الاستعداد للعرض النهائي</span>
+                                </div>
+                                <div class="session-item">
+                                    <span class="session-number">24</span>
+                                    <span>حفل ختامي الكورس</span>
+                                </div>
+                            </div>
+                            <div class="badge-container">
+                                <img src="https://z-cdn-media.chatglm.cn/files/6cdf3c20-e605-4fa7-8b19-aed64a1c9d3b_Creator%20Badge.png?auth_key=1863242371-5bdb7ba0e2cb4ec7a050f5e9a9da6a97-0-52dfeeb37b4a3a6b99f62759f072f86a" alt="Creator Badge" class="badge-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="section methodology-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">منهجيتنا التعليمية</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">نحن نتبع منهجية تعليمية حديثة ومبتكرة تركز على التعلم بالتجربة والممارسة</p>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="method-title">التعلم باللعب</h3>
+                        <p>نحن نؤمن بأن الأطفال يتعلمون بشكل أفضل عندما يستمتعون بالعملية. لذلك، صممنا دورتنا لتكون ممتعة وتفاعلية.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3 class="method-title">المشاريع العملية</h3>
+                        <p>بدلاً من التركيز على النظرية فقط، نقوم بتطبيق المفاهيم من خلال مشاريع عملية يصممها الأطفال بأنفسهم.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="method-title">التعلم التعاوني</h3>
+                        <p>نشجع الأطفال على العمل معًا وتبادل الأفكار والمساعدة في حل المشكلات، مما يطور مهاراتهم الاجتماعية.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="method-title">تنمية التفكير الحاسوبي</h3>
+                        <p>نساعد الأطفال على تطوير مهارات التفكير المنطقي وحل المشكلات من خلال تحليل المشكلات وتقسيمها إلى أجزاء أصغر.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="method-title">تشجيع الإبداع</h3>
+                        <p>نمنح الأطفال الحرية للتعبير عن أفكارهم الإبداعية وتطبيقها في مشاريعهم، مما يعزز ثقتهم بأنفسهم.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="zoom-in" data-aos-delay="700">
+                    <div class="method-card">
+                        <div class="method-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="method-title">مواد تعليمية متكاملة</h3>
+                        <p>نوفر دفاتر عمل وبطاقات مرجعية وأنشطة تفاعلية لدعم عملية التعلم وتعزيز المفاهيم المقدمة في الجلسات.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Section -->
+    <section id="assessment" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">نظام التقييم والتشجيع</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">يعتمد نظام التقييم في هذا الكورس على فلسفة التعلم الإيجابي والتشجيع المستمر</p>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right" data-aos-delay="200">
+                    <div class="assessment-card">
+                        <h3 class="assessment-title">الملاحظة المستمرة والتقييم التكويني</h3>
+                        <p>خلال كل جلسة، يقوم المدرب بدور المراقب والموجه، مع التركيز على ملاحظة:</p>
+                        <ul>
+                            <li>المشاركة والتفاعل في الأنشطة والمناقشات</li>
+                            <li>المثابرة وحل المشكلات</li>
+                            <li>فهم المفاهيم وتطبيقها</li>
+                            <li>التعاون مع الزملاء</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-left" data-aos-delay="300">
+                    <div class="assessment-card">
+                        <h3 class="assessment-title">التقييم الإبداعي للمشاريع</h3>
+                        <p>في نهاية كل مستوى، يتم تقييم المشروع النهائي بناءً على معايير:</p>
+                        <ul>
+                            <li>الإبداع والأصالة</li>
+                            <li>استخدام المفاهيم البرمجية</li>
+                            <li>الاكتمال والجهد المبذول</li>
+                            <li>القدرة على الشرح والتوضيح</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-right" data-aos-delay="400">
+                    <div class="assessment-card">
+                        <h3 class="assessment-title">نظام الشارات</h3>
+                        <p>نظام الشارات هو أداة تشجيع مرئية ومادية تهدف إلى مكافأة الطفل على إنجازاته:</p>
+                        <ul>
+                            <li>شارة المكتشف (Discoverer) - بعد إتمام المستوى الأول</li>
+                            <li>شارة المستكشف (Explorer) - بعد إتمام المستوى الثاني</li>
+                            <li>شارة المبدع (Creator) - بعد إتمام المستوى الثالث</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-left" data-aos-delay="500">
+                    <div class="assessment-card">
+                        <h3 class="assessment-title">شهادات الإتمام</h3>
+                        <p>إلى جانب الشارات، يحصل كل طفل على شهادة إتمام مصممة بشكل احترافي في نهاية كل مستوى، تحتوي على:</p>
+                        <ul>
+                            <li>اسم الطفل</li>
+                            <li>اسم المستوى الذي أتمه</li>
+                            <li>تاريخ الإنجاز</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <h2 class="section-title text-white" data-aos="fade-up">احجز مكان لطفلك الآن</h2>
+            <p class="section-subtitle text-white" data-aos="fade-up" data-aos-delay="100">املأ النموذج التالي لحجز مكان في دورة ScratchJr</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <form class="booking-form" data-aos="zoom-in" data-aos-delay="200" id="bookingForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="parentName" class="form-label">اسم ولي الأمر</label>
+                                <input type="text" class="form-control" id="parentName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="childName" class="form-label">اسم الطفل</label>
+                                <input type="text" class="form-control" id="childName" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="childAge" class="form-label">عمر الطفل</label>
+                                <input type="number" class="form-control" id="childAge" min="5" max="12" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">رقم الهاتف</label>
+                                <input type="tel" class="form-control" id="phone" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="level" class="form-label">المستوى المطلوب</label>
+                                <select class="form-select" id="level" required>
+                                    <option value="">اختر المستوى</option>
+                                    <option value="level1">المستوى الأول - المكتشف</option>
+                                    <option value="level2">المستوى الثاني - المستكشف</option>
+                                    <option value="level3">المستوى الثالث - المبدع</option>
+                                    <option value="all">جميع المستويات</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">رسالة إضافية (اختياري)</label>
+                            <textarea class="form-control" id="message" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-submit">إرسال طلب الحجز</button>
+                        <div class="success-message" id="successMessage">
+                            تم إرسال طلبك بنجاح! سنتواصل معك قريباً.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="contact-title" data-aos="fade-up">تواصل معنا</h2>
+            <p class="section-subtitle text-white" data-aos="fade-up" data-aos-delay="100">للاستفسار أو التسجيل في الدورة، لا تتردد في التواصل معنا</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-info" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="contact-item mb-3">
+                            <i class="fas fa-envelope ms-3"></i>
+                            <span>kidscodinghub1512@gmail.com</span>
+                        </div>
+                        <div class="contact-item mb-3">
+                            <i class="fas fa-phone ms-3"></i>
+                            <span>+201097430973</span>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links" data-aos="fade-up" data-aos-delay="300">
+                        <a href="https://www.kidscodinghub.it.com/" target="_blank" class="social-link">
+                            <i class="fas fa-globe"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/kidscdinghub" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://wa.me/+201097430973" target="_blank" class="social-link">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@fatmanour1512" target="_blank" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-logo">
+                        <img src="https://z-cdn-media.chatglm.cn/files/8643af15-fec7-4e51-bf84-5f8edae1afdc_apple-touch-icon.png?auth_key=1863239991-141d494fe5a845bbaf727b8ebf3f93bf-0-ef7678cde5bf2ce41e121bb5409c0d71" alt="KidsCodingHub Logo">
+                        KidsCodingHub
+                    </div>
+                    <p>نحن نساعد الأطفال على اكتشاف عالم البرمجة والإبداع من خلال دورات مصممة خصيصًا لتنمية مهاراتهم العقلية والإبداعية.</p>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">روابط سريعة</h5>
+                    <div class="footer-links">
+                        <a href="#courses" class="footer-link">الدورات</a>
+                        <a href="#methodology" class="footer-link">منهجيتنا</a>
+                        <a href="#assessment" class="footer-link">التقييم</a>
+                        <a href="#booking" class="footer-link">حجز مكان</a>
+                        <a href="#contact" class="footer-link">تواصل معنا</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">تواصل معنا</h5>
+                    <div class="footer-links">
+                        <a href="mailto:kidscodinghub1512@gmail.com" class="footer-link">kidscodinghub1512@gmail.com</a>
+                        <a href="tel:+201097430973" class="footer-link">+201097430973</a>
+                        <a href="https://wa.me/+201097430973" class="footer-link">واتساب</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">تابعنا</h5>
+                    <div class="footer-links">
+                        <a href="https://www.kidscodinghub.it.com/" target="_blank" class="footer-link">مدونتنا</a>
+                        <a href="https://www.linkedin.com/company/kidscdinghub" target="_blank" class="footer-link">لينكدان</a>
+                        <a href="https://www.youtube.com/@fatmanour1512" target="_blank" class="footer-link">يوتيوب</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 KidsCodingHub. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/+201097430973" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // Theme Switcher
+        const themeSwitch = document.getElementById('themeSwitch');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+            themeSwitch.classList.add('active');
+        }
+        
+        themeSwitch.addEventListener('click', () => {
+            const theme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            themeSwitch.classList.toggle('active');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Active navigation link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            const navHeight = document.querySelector('.navbar').offsetHeight;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navHeight - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Form submission to Google Sheets and WhatsApp
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                parentName: document.getElementById('parentName').value,
+                childName: document.getElementById('childName').value,
+                childAge: document.getElementById('childAge').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                level: document.getElementById('level').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Prepare WhatsApp message
+            const whatsappMessage = `🎯 طلب حجز جديد في KidsCodingHub!\n\n` +
+                `👤 اسم ولي الأمر: ${formData.parentName}\n` +
+                `👶 اسم الطفل: ${formData.childName}\n` +
+                `🎂 عمر الطفل: ${formData.childAge} سنوات\n` +
+                `📞 رقم الهاتف: ${formData.phone}\n` +
+                `📧 البريد الإلكتروني: ${formData.email}\n` +
+                `📚 المستوى المطلوب: ${formData.level}\n` +
+                `💬 رسالة: ${formData.message || 'لا توجد رسالة إضافية'}`;
+            
+            // Send to WhatsApp
+            const whatsappUrl = `https://wa.me/+201097430973?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Send to Google Sheets (using a simple web app URL)
+            // You'll need to create a Google Apps Script web app to handle this
+            const googleAppsScriptUrl ='https://script.google.com/macros/s/AKfycbyHAOrzOq4XZMTQ3uC_B-kcrqhf2KvkkFpiQ0RHsHGb9v84nc2D-pUp3fzRGDgkAe_b/exec'
+            fetch(googleAppsScriptUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            }).then(() => {
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+                
+                // Reset form
+                this.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            }).catch(error => {
+                console.error('Error:', error);
+                // Still show success message for WhatsApp
+                document.getElementById('successMessage').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('successMessage').style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
